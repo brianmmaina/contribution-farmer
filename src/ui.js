@@ -68,3 +68,9 @@ export async function runStep(cmd, cwd) {
     }
   }
 }
+
+/**
+ * How to run this tool again, for hints like "run X check".
+ * Through npx it's the GitHub install command; once installed globally it's just `cfarm`.
+ */
+export const CLI = /[\\/]_npx[\\/]/.test(process.argv[1] ?? '') ? 'npx github:brianmmaina/contribution-farmer' : 'cfarm';

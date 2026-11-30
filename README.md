@@ -4,13 +4,12 @@
 
 **From "I want to contribute to open source" to a pull request maintainers actually want to merge.**
 
-[![npm](https://img.shields.io/npm/v/contribution-farmer?color=2ea44f)](https://www.npmjs.com/package/contribution-farmer)
 [![tests](https://github.com/brianmmaina/contribution-farmer/actions/workflows/test.yml/badge.svg)](https://github.com/brianmmaina/contribution-farmer/actions/workflows/test.yml)
-[![node](https://img.shields.io/node/v/contribution-farmer)](https://nodejs.org)
+[![node](https://img.shields.io/badge/node-%E2%89%A518.17-339933)](https://nodejs.org)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ```bash
-npx contribution-farmer
+npx github:brianmmaina/contribution-farmer
 ```
 
 [Quick start](#-quick-start) · [How it works](#-how-it-works) · [Commands](#-commands) · [Account safety](#-is-it-safe-for-my-github-account) · [Development](#-development)
@@ -40,19 +39,27 @@ brew install gh                    # macOS
 winget install --id GitHub.cli     # Windows
 ```
 
-Then run:
+Then install it once, straight from GitHub:
 
 ```bash
-npx contribution-farmer
+npm install -g github:brianmmaina/contribution-farmer
+```
+
+and run it from anywhere:
+
+```bash
+cfarm
 ```
 
 The first time, it offers to log you in to **your own** GitHub account in the browser. That's the whole setup.
 
-To keep it installed, with the short alias `cfarm`:
+> **Just want to try it?** Run it without installing:
+> ```bash
+> npx github:brianmmaina/contribution-farmer
+> ```
+> Put a command after it, e.g. `npx github:brianmmaina/contribution-farmer check`.
 
-```bash
-npm install -g contribution-farmer
-```
+> **To update** to the latest version, run the same `npm install -g github:brianmmaina/contribution-farmer` again.
 
 ## 🧭 How it works
 
@@ -140,12 +147,12 @@ Your progress is saved in `.git/contribution-farmer.json`, so it stays with the 
 
 | Command | What it does |
 | --- | --- |
-| `npx contribution-farmer` | Start a contribution. Find a project, or bring one you already have in mind |
-| `npx contribution-farmer owner/repo` | Start on a specific repo. Repo and issue URLs work too |
-| `npx contribution-farmer find` | Search all public repos for welcoming projects |
-| `npx contribution-farmer status` | Where you are and what to do next (run it inside the clone) |
-| `npx contribution-farmer check` | Reviewer-style checklist, plus the project's tests and linters |
-| `npx contribution-farmer pr` | Push your branch and open a pre-filled pull request |
+| `cfarm` | Start a contribution. Find a project, or bring one you already have in mind |
+| `cfarm owner/repo` | Start on a specific repo. Repo and issue URLs work too |
+| `cfarm find` | Search all public repos for welcoming projects |
+| `cfarm status` | Where you are and what to do next (run it inside the clone) |
+| `cfarm check` | Reviewer-style checklist, plus the project's tests and linters |
+| `cfarm pr` | Push your branch and open a pre-filled pull request |
 
 | Option | |
 | --- | --- |
@@ -157,7 +164,7 @@ Your progress is saved in `.git/contribution-farmer.json`, so it stays with the 
 | `--no-run` | Run `check` without running tests |
 
 ```bash
-npx contribution-farmer find --lang Python --topic cli --size small
+cfarm find --lang Python --topic cli --size small
 ```
 
 ## 🔒 Is it safe for my GitHub account?

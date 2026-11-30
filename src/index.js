@@ -7,11 +7,14 @@ const HELP = `
 ${pc.bold('contribution-farmer')} — from "I want to contribute" to a PR maintainers want to merge.
 
 ${pc.bold('Usage')}
-  npx contribution-farmer [owner/repo | repo URL | issue URL]   start a contribution
-  npx contribution-farmer find      search all public repos for a welcoming project
-  npx contribution-farmer status    where you are and what to do next
-  npx contribution-farmer check     reviewer-style checklist + run tests/linters
-  npx contribution-farmer pr        push and open a pre-filled pull request
+  cfarm [owner/repo | repo URL | issue URL]   start a contribution
+  cfarm find      search all public repos for a welcoming project
+  cfarm status    where you are and what to do next
+  cfarm check     reviewer-style checklist + run tests/linters
+  cfarm pr        push and open a pre-filled pull request
+
+  Install:  npm install -g github:brianmmaina/contribution-farmer
+  Or run without installing:  npx github:brianmmaina/contribution-farmer <command>
 
 ${pc.bold('Options')}
   --dir <path>        where to clone (start)

@@ -1,6 +1,6 @@
 import { run } from '../exec.js';
 import { repoRoot } from '../state.js';
-import { p, pc, icon } from '../ui.js';
+import { p, pc, icon, CLI } from '../ui.js';
 import { requireState } from './check.js';
 
 export async function status() {
@@ -27,7 +27,7 @@ export async function status() {
   let next;
   if (state.prUrl) next = 'Respond to review comments and keep CI green.';
   else if (ahead === 0) next = 'Make your change and commit it.';
-  else if (!state.lastCheck || state.lastCheck.summary.fail) next = `Run ${pc.cyan('npx contribution-farmer check')}.`;
-  else next = `Run ${pc.cyan('npx contribution-farmer pr')}.`;
+  else if (!state.lastCheck || state.lastCheck.summary.fail) next = `Run ${pc.cyan(`${CLI} check`)}.`;
+  else next = `Run ${pc.cyan(`${CLI} pr`)}.`;
   p.outro(`Next: ${next}`);
 }

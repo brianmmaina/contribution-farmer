@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { run, runLive, runInteractive } from '../exec.js';
 import { buildPRBody, suggestTitle } from '../lib/prbody.js';
 import { saveState, repoRoot, scratchPath } from '../state.js';
-import { ask, p, pc } from '../ui.js';
+import { ask, p, pc, CLI } from '../ui.js';
 import { check, printChecklist } from './check.js';
 
 export async function pr() {
@@ -18,7 +18,7 @@ export async function pr() {
   if (summary.fail) {
     const go = await ask(p.confirm({ message: `${summary.fail} check(s) failing. Open the PR anyway?`, initialValue: false }));
     if (!go) {
-      p.outro(`Fix them, then run ${pc.cyan('npx contribution-farmer check')}.`);
+      p.outro(`Fix them, then run ${pc.cyan(`${CLI} check`)}.`);
       return;
     }
   }

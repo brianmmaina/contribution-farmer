@@ -9,7 +9,7 @@ import { detectToolchain, mergeCommands, checkRuntimes } from '../lib/toolchain.
 import { detectConventions, commitExample } from '../lib/conventions.js';
 import { extractSearchTerms, findRelevantFiles } from '../lib/hints.js';
 import { loadState, saveState } from '../state.js';
-import { ask, p, pc, icon, truncate, preview, runStep } from '../ui.js';
+import { ask, p, pc, icon, truncate, preview, runStep, CLI } from '../ui.js';
 import { find, gradeBadge } from './find.js';
 
 export async function start(target, opts = {}) {
@@ -195,8 +195,8 @@ export async function start(target, opts = {}) {
       `${pc.bold('2.')} Reproduce the problem first. If you can, write a failing test.`,
       `${pc.bold('3.')} Make the smallest change that fixes it. Match the surrounding code style.`,
       `${pc.bold('4.')} Commit:  git commit${conventions.dco ? ' -s' : ''} -m "${commitExample(conventions, issue)}"`,
-      `${pc.bold('5.')} npx contribution-farmer check   ${pc.dim('← reviewer-style checklist + tests/lint')}`,
-      `${pc.bold('6.')} npx contribution-farmer pr      ${pc.dim('← push + pre-filled PR description')}`,
+      `${pc.bold('5.')} ${CLI} check   ${pc.dim('← reviewer-style checklist + tests/lint')}`,
+      `${pc.bold('6.')} ${CLI} pr      ${pc.dim('← push + pre-filled PR description')}`,
     ].join('\n'),
     'Next steps',
   );

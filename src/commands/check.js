@@ -1,12 +1,12 @@
 import { run } from '../exec.js';
 import { gatherBranchFacts, evaluate, summarize } from '../lib/checks.js';
 import { loadState, saveState, repoRoot } from '../state.js';
-import { ask, p, pc, icon, runStep } from '../ui.js';
+import { ask, p, pc, icon, runStep, CLI } from '../ui.js';
 
 export function requireState() {
   const state = loadState();
   if (!state) {
-    throw new Error('No contribution in progress here. cd into the project folder, or run `npx contribution-farmer` to start one.');
+    throw new Error(`No contribution in progress here. cd into the project folder, or run ${CLI} to start one.`);
   }
   return state;
 }
@@ -50,8 +50,8 @@ export async function check({ runCommands = true, silent = false } = {}) {
       p.outro(pc.red(`${summary.fail} thing(s) to fix before opening a PR.`));
       process.exitCode = 1;
     }
-    else if (summary.warn) p.outro(pc.yellow(`No blockers. Look over the ${summary.warn} warning(s), then run ${pc.cyan('npx contribution-farmer pr')}.`));
-    else p.outro(pc.green(`Looks great. Run ${pc.cyan('npx contribution-farmer pr')} when ready.`));
+    else if (summary.warn) p.outro(pc.yellow(`No blockers. Look over the ${summary.warn} warning(s), then run ${pc.cyan(`${CLI} pr`)}.`));
+    else p.outro(pc.green(`Looks great. Run ${pc.cyan(`${CLI} pr`)} when ready.`));
   }
   return { items, summary, facts, state: next };
 }
